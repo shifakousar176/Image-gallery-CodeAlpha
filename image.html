@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Image Gallery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --text:#222;
+    --shadow:rgba(0,0,0,0.15);
+    --accent:#6c63ff;
+}
+
+.dark{
+    --bg:#111827;
+    --card:#1f2937;
+    --text:#f5f5f5;
+    --shadow:rgba(255,255,255,.1);
+    --accent:#8b5cf6;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.4s;
+}
+
+header{
+    padding:20px;
+    text-align:center;
+}
+
+h1{
+    margin-bottom:15px;
+    font-size:2.5rem;
+}
+
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+input{
+    padding:12px 15px;
+    width:280px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    box-shadow:0 5px 15px var(--shadow);
+}
+
+button{
+    border:none;
+    cursor:pointer;
+}
+
+.filter-btn,
+#themeToggle{
+    padding:12px 18px;
+    border-radius:30px;
+    background:var(--card);
+    color:var(--text);
+    box-shadow:0 5px 15px var(--shadow);
+    transition:.3s;
+}
+
+.filter-btn:hover,
+#themeToggle:hover{
+    transform:translateY(-3px);
+}
+
+.gallery{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding-bottom:40px;
+}
+
+.image-card{
+    overflow:hidden;
+    border-radius:20px;
+    background:var(--card);
+    box-shadow:0 10px 25px var(--shadow);
+    transition:.4s;
+}
+
+.image-card:hover{
+    transform:translateY(-10px);
+}
+
+.image-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.image-card:hover img{
+    transform:scale(1.08);
+}
+
+.image-info{
+    padding:15px;
+    text-align:center;
+}
+
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.lightbox img{
+    max-width:85%;
+    max-height:80%;
+    border-radius:15px;
+}
+
+.close,
+.prev,
+.next{
+    position:absolute;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+    user-select:none;
+}
+
+.close{
+    top:20px;
+    right:40px;
+}
+
+.prev{
+    left:30px;
+}
+
+.next{
+    right:30px;
+}
+
+@media(max-width:600px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .controls{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    input{
+        width:90%;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<header>
+
+<h1>📸 Image Gallery</h1>
+
+<div class="controls">
+
+<input type="text" id="search" placeholder="Search images...">
+
+<button class="filter-btn" data-filter="all">All</button>
+<button class="filter-btn" data-filter="nature">Nature</button>
+<button class="filter-btn" data-filter="city">City</button>
+<button class="filter-btn" data-filter="animals">Animals</button>
+
+<button id="themeToggle">🌙 Dark Mode</button>
+
+</div>
+
+</header>
+
+<div class="gallery" id="gallery">
+
+<div class="image-card" data-category="nature">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200" alt="">
+<div class="image-info">Beautiful Mountains</div>
+</div>
+
+<div class="image-card" data-category="city">
+<img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1200" alt="">
+<div class="image-info">City Lights</div>
+</div>
+
+<div class="image-card" data-category="animals">
+<img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200" alt="">
+<div class="image-info">Cute Dog</div>
+</div>
+
+<div class="image-card" data-category="nature">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200" alt="">
+<div class="image-info">Green Forest</div>
+</div>
+
+<div class="image-card" data-category="city">
+<img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200" alt="">
+<div class="image-info">Modern Buildings</div>
+</div>
+
+<div class="image-card" data-category="animals">
+<img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=1200" alt="">
+<div class="image-info">Lovely Cat</div>
+</div>
+<div class="image-card" data-category="nature">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200" alt="">
+<div class="image-info">Ocean View</div>
+</div>
+
+<div class="image-card" data-category="nature">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200" alt="">
+<div class="image-info">Snow Mountains</div>
+</div>
+
+<div class="image-card" data-category="nature">
+<img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200" alt="">
+<div class="image-info">Forest Path</div>
+</div>
+
+<div class="image-card" data-category="city">
+<img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200" alt="">
+<div class="image-info">Urban Street</div>
+</div>
+
+<div class="image-card" data-category="city">
+<img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1200" alt="">
+<div class="image-info">Night Skyline</div>
+</div>
+
+<div class="image-card" data-category="city">
+<img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200" alt="">
+<div class="image-info">Downtown Lights</div>
+</div>
+
+<div class="image-card" data-category="animals">
+<img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1200" alt="">
+<div class="image-info">Golden Retriever</div>
+</div>
+
+<div class="image-card" data-category="animals">
+<img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=1200" alt="">
+<div class="image-info">Wild Fox</div>
+</div>
+
+<div class="image-card" data-category="nature">
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200" alt="">
+<div class="image-info">Sunset Lake</div>
+</div>
+
+<div class="image-card" data-category="city">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=1200" alt="">
+<div class="image-info">City Architecture</div>
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+
+<span class="close">&times;</span>
+<span class="prev">&#10094;</span>
+
+<img id="lightboxImg">
+
+<span class="next">&#10095;</span>
+
+</div>
+
+<script>
+
+const cards=document.querySelectorAll('.image-card');
+const search=document.getElementById('search');
+const filterBtns=document.querySelectorAll('.filter-btn');
+
+search.addEventListener('keyup',()=>{
+
+let value=search.value.toLowerCase();
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase();
+
+card.style.display=text.includes(value)
+?'block':'none';
+
+});
+
+});
+
+filterBtns.forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+let filter=btn.dataset.filter;
+
+cards.forEach(card=>{
+
+if(filter==="all" ||
+card.dataset.category===filter){
+
+card.style.display='block';
+
+}
+else{
+
+card.style.display='none';
+
+}
+
+});
+
+});
+
+});
+
+const themeBtn=document.getElementById('themeToggle');
+
+themeBtn.onclick=()=>{
+
+document.body.classList.toggle('dark');
+
+themeBtn.textContent=
+document.body.classList.contains('dark')
+?'☀️ Light Mode'
+:'🌙 Dark Mode';
+
+};
+
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=document.getElementById('lightboxImg');
+
+const images=document.querySelectorAll('.image-card img');
+
+let current=0;
+
+images.forEach((img,index)=>{
+
+img.addEventListener('click',()=>{
+
+current=index;
+
+showImage();
+
+lightbox.style.display='flex';
+
+});
+
+});
+
+function showImage(){
+
+lightboxImg.src=images[current].src;
+
+}
+
+document.querySelector('.close').onclick=()=>{
+
+lightbox.style.display='none';
+
+};
+
+document.querySelector('.next').onclick=()=>{
+
+current=(current+1)%images.length;
+showImage();
+
+};
+
+document.querySelector('.prev').onclick=()=>{
+
+current=(current-1+images.length)%images.length;
+showImage();
+
+};
+
+lightbox.addEventListener('click',(e)=>{
+
+if(e.target===lightbox){
+
+lightbox.style.display='none';
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
